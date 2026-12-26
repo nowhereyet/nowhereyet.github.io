@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nowhereyet — Underground Electronic & Ambient Netlabel</title>
+  <meta name="description" content="Nowhereyet is an independent underground electronic and ambient netlabel founded by trefral.">
+  <meta name="keywords" content="Nowhereyet, trefral, netlabel, ambient, electronic, experimental, Minsk">
+  
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Nowhereyet">
+  <meta property="og:description" content="Independent underground electronic & ambient netlabel. Founded by trefral.">
+  <meta property="og:image" content="banner.png">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon (использует твою квадратную аватарку) -->
+  <link rel="icon" type="image/png" href="avatar.png">
+
+  <!-- Моноширинный шрифт в стиле печатной машинки / терминала -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- Schema.org разметка для Google Knowledge Panel -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "MusicGroup"],
+    "name": "Nowhereyet",
+    "alternateName": "nowhereyet",
+    "description": "Independent underground electronic and ambient netlabel based in Minsk, Belarus.",
+    "foundingDate": "2026",
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Minsk, Belarus"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "trefral",
+      "url": "https://github.io"
+    },
+    "member": [
+      {
+        "@type": "MusicGroup",
+        "name": "trefral",
+        "url": "https://github.io"
+      }
+    ],
+    "genre": [
+      "Ambient",
+      "Electronic",
+      "Experimental",
+      "Lo-fi"
+    ],
+    "email": "mailto:nowhereyetlabel@gmail.com",
+    "logo": "avatar.png",
+    "image": "banner.png",
+    "sameAs": [
+      "https://soundcloud.com/nowhereyet",
+      "https://musicbrainz.org/label/aa8b6d15-e7b4-46d0-a2d4-116d454f7af0"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #090a0d;
+      --surface-color: #0e1015;
+      --text-main: #d8dadf;
+      --text-muted: #7a7e88;
+      --border-color: #1f2229;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Тонкий эффект пленочного зерна поверх всего экрана как на твоем логотипе */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Верхняя шапка с квадратной иконкой */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      filter: contrast(1.05);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Широкий баннер */
+    .banner-wrapper {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      background-color: #050608;
+      overflow: hidden;
+    }
+
+    .banner-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    /* Блоки с информацией */
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    h2 {
+      font-size: 12px;
+      text-transform: lowercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      font-weight: 400;
+    }
+
+    h2::before {
+      content: "// ";
+      color: #464a54;
+    }
+
+    p {
+      color: var(--text-main);
+    }
+
+    /* Карточка резидента / основателя */
+    .roster-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 16px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .artist-name {
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .artist-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Ссылки и контакты */
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      width: fit-content;
+    }
+
+    a:hover {
+      color: #ffffff;
+      border-bottom-color: var(--text-main);
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link-label {
+      color: var(--text-muted);
+      min-width: 110px;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .link-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      footer {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Шапка с иконкой -->
+    <header>
+      <div class="brand">
+        <img src="avatar.png" alt="Nowhereyet logo">
+        <span class="brand-title">Nowhereyet</span>
+      </div>
+      <span class="status">est. 2026 / minsk</span>
+    </header>
+
+    <!-- Широкий баннер -->
+    <div class="banner-wrapper">
+      <img src="banner.png" alt="Nowhereyet banner">
+    </div>
+
+    <!-- О лейбле -->
+    <section>
+      <h2>about</h2>
+      <p>
+        Nowhereyet is an independent underground netlabel focused on ambient, experimental, and lo-fi electronic music. Curating quiet, atmospheric soundscapes without commercial constraints.
+      </p>
+    </section>
+
+    <!-- Основатель и артист -->
+    <section>
+      <h2>founder &amp; roster</h2>
+      <div class="roster-item">
+        <div>
+          <a href="https://github.io" target="_blank" rel="noopener" class="artist-name">trefral</a>
+        </div>
+        <span class="artist-role">founder / resident artist</span>
+      </div>
+    </section>
+
+    <!-- Контакты и базы -->
+    <section>
+      <h2>links &amp; contact</h2>
+      <div class="links-grid">
+        <div class="link-row">
+          <span class="link-label">email / demos:</span>
+          <a href="mailto:nowhereyetlabel@gmail.com">nowhereyetlabel@gmail.com</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">soundcloud:</span>
+          <a href="https://soundcloud.com" target="_blank" rel="noopener">soundcloud.com/nowhereyet</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">musicbrainz:</span>
+          <a href="https://musicbrainz.org/label/aa8b6d15-e7b4-46d0-a2d4-116d454f7af0" target="_blank" rel="noopener">musicbrainz.org/label/nowhereyet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+      <span>&copy; 2026 Nowhereyet</span>
+      <span>underground sound archive</span>
+    </footer>
+  </main>
+
+</body>
+</html>
