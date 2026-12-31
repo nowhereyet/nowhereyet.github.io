@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nowhereyet — Underground Electronic & Ambient Netlabel</title>
   <meta name="description" content="Nowhereyet is an independent underground electronic and ambient netlabel founded by trefral.">
-  <meta name="keywords" content="Nowhereyet, trefral, netlabel, ambient, electronic, experimental, Minsk">
+  <meta name="keywords" content="Nowhereyet, trefral, deprok.mpng, netlabel, ambient, electronic, experimental, Minsk">
   
   <!-- Open Graph / Social Preview -->
   <meta property="og:title" content="Nowhereyet">
@@ -13,13 +13,13 @@
   <meta property="og:image" content="banner.png">
   <meta property="og:type" content="website">
 
-  <!-- Favicon (использует твою квадратную аватарку) -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="avatar.png">
 
-  <!-- Моноширинный шрифт в стиле печатной машинки / терминала -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <!-- Моноширинный шрифт IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Schema.org разметка для Google Knowledge Panel -->
   <script type="application/ld+json">
@@ -29,7 +29,7 @@
     "name": "Nowhereyet",
     "alternateName": "nowhereyet",
     "description": "Independent underground electronic and ambient netlabel based in Minsk, Belarus.",
-    "foundingDate": "2026",
+    "foundingDate": "2026-12",
     "foundingLocation": {
       "@type": "Place",
       "name": "Minsk, Belarus"
@@ -37,27 +37,36 @@
     "founder": {
       "@type": "Person",
       "name": "trefral",
-      "url": "https://github.io"
+      "url": "https://trefral.github.io"
     },
     "member": [
       {
         "@type": "MusicGroup",
         "name": "trefral",
-        "url": "https://github.io"
+        "url": "https://trefral.github.io"
+      },
+      {
+        "@type": "MusicGroup",
+        "name": "deprok.mpng",
+        "url": "https://open.spotify.com/artist/5FOn7PpdGk4E2JDt1wCmoF"
       }
     ],
     "genre": [
       "Ambient",
+      "Dark Ambient",
       "Electronic",
       "Experimental",
-      "Lo-fi"
+      "Cloud Rap",
+      "Underground Hip-Hop"
     ],
     "email": "mailto:nowhereyetlabel@gmail.com",
     "logo": "avatar.png",
     "image": "banner.png",
     "sameAs": [
       "https://soundcloud.com/nowhereyet",
-      "https://musicbrainz.org/label/aa8b6d15-e7b4-46d0-a2d4-116d454f7af0"
+      "https://music.yandex.com/label/6883697",
+      "https://musicbrainz.org/label/aa8b6d15-e7b4-46d0-a2d4-116d454f7af0",
+      "https://genius.com/artists/Nowhereyet"
     ]
   }
   </script>
@@ -66,9 +75,11 @@
     :root {
       --bg-color: #090a0d;
       --surface-color: #0e1015;
+      --surface-active: #14171f;
       --text-main: #d8dadf;
       --text-muted: #7a7e88;
       --border-color: #1f2229;
+      --border-active: #3a3f4d;
     }
 
     * {
@@ -92,7 +103,7 @@
       overflow-x: hidden;
     }
 
-    /* Тонкий эффект пленочного зерна поверх всего экрана как на твоем логотипе */
+    /* Эффект пленочного зерна */
     body::before {
       content: "";
       position: fixed;
@@ -103,7 +114,7 @@
       pointer-events: none;
       opacity: 0.04;
       z-index: 999;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     .container {
@@ -114,7 +125,7 @@
       gap: 36px;
     }
 
-    /* Верхняя шапка с квадратной иконкой */
+    /* Верхняя шапка */
     header {
       display: flex;
       align-items: center;
@@ -164,11 +175,17 @@
       object-fit: cover;
     }
 
-    /* Блоки с информацией */
+    /* Секции */
     section {
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     h2 {
@@ -188,21 +205,105 @@
       color: var(--text-main);
     }
 
-    /* Карточка резидента / основателя */
-    .roster-item {
+    /* Колесо участников (Roster Wheel) */
+    .wheel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .wheel-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .wheel-btn:hover {
+      border-color: var(--text-main);
+      background-color: var(--surface-color);
+    }
+
+    .wheel-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      padding: 16px 0;
+      user-select: none;
+    }
+
+    .wheel-viewport::before,
+    .wheel-viewport::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .wheel-viewport::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg-color), transparent);
+    }
+
+    .wheel-viewport::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg-color), transparent);
+    }
+
+    .wheel-track {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 0 24px;
+    }
+
+    .wheel-card {
+      flex: 0 0 280px;
+      padding: 14px 16px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0.45;
+      transform: scale(0.94);
+      transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .wheel-card.active {
+      opacity: 1;
+      transform: scale(1);
+      border-color: var(--border-active);
+      background-color: var(--surface-active);
+    }
+
+    .wheel-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding: 14px 16px;
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
     }
 
     .artist-name {
       font-weight: 500;
       font-size: 15px;
+    }
+
+    .artist-index {
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     .artist-role {
@@ -239,7 +340,7 @@
 
     .link-label {
       color: var(--text-muted);
-      min-width: 110px;
+      min-width: 125px;
       font-size: 13px;
     }
 
@@ -254,6 +355,9 @@
     }
 
     @media (max-width: 480px) {
+      .wheel-card {
+        flex: 0 0 230px;
+      }
       .link-row {
         flex-direction: column;
         align-items: flex-start;
@@ -291,14 +395,35 @@
       </p>
     </section>
 
-    <!-- Основатель и артист -->
+    <!-- Колесо участников и основателя -->
     <section>
-      <h2>founder &amp; roster</h2>
-      <div class="roster-item">
-        <div>
-          <a href="https://github.io" target="_blank" rel="noopener" class="artist-name">trefral</a>
+      <div class="section-header">
+        <h2>founder &amp; roster</h2>
+        <div class="wheel-controls">
+          <span id="wheelCounter">[01 / 02]</span>
+          <button type="button" class="wheel-btn" id="prevBtn">&lt;</button>
+          <button type="button" class="wheel-btn" id="nextBtn">&gt;</button>
         </div>
-        <span class="artist-role">founder / resident artist</span>
+      </div>
+
+      <div class="wheel-viewport" id="wheelViewport">
+        <div class="wheel-track" id="wheelTrack">
+          <div class="wheel-card active" data-index="0">
+            <div class="wheel-card-top">
+              <a href="https://trefral.github.io" target="_blank" rel="noopener" class="artist-name">trefral</a>
+              <span class="artist-index">#01</span>
+            </div>
+            <span class="artist-role">founder / resident artist</span>
+          </div>
+
+          <div class="wheel-card" data-index="1">
+            <div class="wheel-card-top">
+              <a href="https://open.spotify.com/artist/5FOn7PpdGk4E2JDt1wCmoF?si=YrCEyGmQR7WxyAprB-ulvQ" target="_blank" rel="noopener" class="artist-name">deprok.mpng</a>
+              <span class="artist-index">#02</span>
+            </div>
+            <span class="artist-role">resident artist / spotify</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -312,11 +437,19 @@
         </div>
         <div class="link-row">
           <span class="link-label">soundcloud:</span>
-          <a href="https://soundcloud.com" target="_blank" rel="noopener">soundcloud.com/nowhereyet</a>
+          <a href="https://soundcloud.com/nowhereyet" target="_blank" rel="noopener">soundcloud.com/nowhereyet</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">yandex music:</span>
+          <a href="https://music.yandex.com/label/6883697" target="_blank" rel="noopener">music.yandex.com/label/6883697</a>
         </div>
         <div class="link-row">
           <span class="link-label">musicbrainz:</span>
           <a href="https://musicbrainz.org/label/aa8b6d15-e7b4-46d0-a2d4-116d454f7af0" target="_blank" rel="noopener">musicbrainz.org/label/nowhereyet</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">genius:</span>
+          <a href="https://genius.com/artists/Nowhereyet" target="_blank" rel="noopener">genius.com/artists/Nowhereyet</a>
         </div>
       </div>
     </section>
@@ -327,6 +460,78 @@
       <span>underground sound archive</span>
     </footer>
   </main>
+
+  <script>
+    const track = document.getElementById('wheelTrack');
+    const viewport = document.getElementById('wheelViewport');
+    const cards = Array.from(document.querySelectorAll('.wheel-card'));
+    const counter = document.getElementById('wheelCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+
+    function updateWheel(index) {
+      if (index < 0) index = cards.length - 1;
+      if (index >= cards.length) index = 0;
+      currentIndex = index;
+
+      cards.forEach((card, i) => {
+        card.classList.toggle('active', i === currentIndex);
+      });
+
+      const activeCard = cards[currentIndex];
+      const viewportWidth = viewport.offsetWidth;
+      const cardWidth = activeCard.offsetWidth;
+      const cardOffset = activeCard.offsetLeft;
+      const centerPosition = (viewportWidth / 2) - (cardWidth / 2) - cardOffset;
+
+      track.style.transform = `translateX(${centerPosition}px)`;
+
+      const formattedCurr = String(currentIndex + 1).padStart(2, '0');
+      const formattedTotal = String(cards.length).padStart(2, '0');
+      counter.textContent = `[${formattedCurr} / ${formattedTotal}]`;
+    }
+
+    prevBtn.addEventListener('click', () => updateWheel(currentIndex - 1));
+    nextBtn.addEventListener('click', () => updateWheel(currentIndex + 1));
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (idx !== currentIndex) {
+          e.preventDefault();
+          updateWheel(idx);
+        }
+      });
+    });
+
+    let wheelTimeout;
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      clearTimeout(wheelTimeout);
+      wheelTimeout = setTimeout(() => {
+        if (e.deltaY > 0 || e.deltaX > 0) {
+          updateWheel(currentIndex + 1);
+        } else {
+          updateWheel(currentIndex - 1);
+        }
+      }, 40);
+    }, { passive: false });
+
+    let touchStartX = 0;
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches.screenX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches.screenX;
+      if (touchStartX - touchEndX > 40) updateWheel(currentIndex + 1);
+      if (touchEndX - touchStartX > 40) updateWheel(currentIndex - 1);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => updateWheel(currentIndex));
+    window.addEventListener('load', () => updateWheel(0));
+  </script>
 
 </body>
 </html>
